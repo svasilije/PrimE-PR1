@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 
-void pir_init(void);
-uint8_t pir_motion_detected(void);
+void pirInit(void);
+uint8_t pirMotionDetected(void);
 
 #endif

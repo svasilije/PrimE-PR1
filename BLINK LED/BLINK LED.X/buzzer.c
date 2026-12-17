@@ -2,18 +2,18 @@
 
 #include "buzzer.h"
 
-void buzzer_init(void)
+void buzzerInit(void)
 {
 }
 
-void buzzer_on(void)
+void buzzerOn(void)
 {
 }
 
-void buzzer_off(void)
+void buzzerOff(void)
 {
 }
 
-void buzzer_beep(uint16_t ms)
+void buzzerBeep(uint16_t ms)
 {
 }

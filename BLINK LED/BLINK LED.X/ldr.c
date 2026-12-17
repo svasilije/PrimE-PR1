@@ -2,11 +2,11 @@
 
 #include "ldr.h"
 
-void ldr_init(void)
+void ldrInit(void)
 {
 }
 
-uint16_t ldr_read(void)
+uint16_t ldrRead(void)
 {
     return 0;
 }

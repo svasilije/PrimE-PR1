@@ -2,11 +2,11 @@
 
 #include "mq3.h"
 
-void mq3_init(void)
+void mq3Init(void)
 {
 }
 
-uint16_t mq3_read(void)
+uint16_t mq3Read(void)
 {
     return 0;
 }

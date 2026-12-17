@@ -2,11 +2,11 @@
 
 #include "touch.h"
 
-void touch_init(void)
+void touchInit(void)
 {
 }
 
-uint8_t touch_read(uint16_t *x, uint16_t *y)
+uint8_t touchRead(uint16_t *x, uint16_t *y)
 {
     return 0;
 }

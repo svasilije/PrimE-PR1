@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 
-void ldr_init(void);
-uint16_t ldr_read(void);
+void ldrInit(void);
+uint16_t ldrRead(void);
 
 #endif

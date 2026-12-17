@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 
-void mq3_init(void);
-uint16_t mq3_read(void);
+void mq3Init(void);
+uint16_t mq3Read(void);
 
 #endif

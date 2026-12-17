@@ -16,21 +16,21 @@
 _FOSC(CSW_FSCM_OFF & XT_PLL4);
 _FWDT(WDT_OFF);
 
-void init_all()
+void initAll()
 {
     initUART1();
     GLCD_LcdInit();
-    touch_init();
-    buzzer_init();
-    servo_init();
-    mq3_init();
-    pir_init();
-    ldr_init();
+    touchInit();
+    buzzerInit();
+    servoInit();
+    mq3Init();
+    pirInit();
+    ldrInit();
 }
 
 int main(int argc, char** argv)
 {
-    init_all();
+    initAll();
 
     while (1)
     {

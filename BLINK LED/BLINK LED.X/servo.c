@@ -2,10 +2,10 @@
 
 #include "servo.h"
 
-void servo_init(void)
+void servoInit(void)
 {
 }
 
-void servo_set_angle(uint8_t angle)
+void servoSetAngle(uint8_t angle)
 {
 }

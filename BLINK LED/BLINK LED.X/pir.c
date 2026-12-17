@@ -2,11 +2,11 @@
 
 #include "pir.h"
 
-void pir_init(void)
+void pirInit(void)
 {
 }
 
-uint8_t pir_motion_detected(void)
+uint8_t pirMotionDetected(void)
 {
     return 0;
 }
