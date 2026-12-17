@@ -1,13 +1,12 @@
-//rs232 serial communication driver
-
 #ifndef UART_H
 #define UART_H
 
-#include <stdint.h>
+#include <p30fxxxx.h>
 
-void uart_init(uint32_t baud);
-void uart_write_char(char c);
-void uart_write_string(const char *s);
-char uart_read_char(void);
+extern volatile unsigned char tempRX;
 
-#endif
+void initUART1(void);
+void WriteUART1(unsigned int data);
+void RS232_putst(register const char *str);
+
+#endif /* UART_H */
