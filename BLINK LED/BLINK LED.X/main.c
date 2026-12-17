@@ -19,7 +19,7 @@ _FWDT(WDT_OFF);
 void init_all()
 {
     uart_init(9600);
-    glcd_init();
+    GLCD_LcdInit();
     touch_init();
     buzzer_init();
     servo_init();
