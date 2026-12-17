@@ -16,9 +16,8 @@
 _FOSC(CSW_FSCM_OFF & XT_PLL4);
 _FWDT(WDT_OFF);
 
-int main(int argc, char** argv)
+void init_all()
 {
-    //init
     uart_init(9600);
     glcd_init();
     touch_init();
@@ -27,6 +26,11 @@ int main(int argc, char** argv)
     mq3_init();
     pir_init();
     ldr_init();
+}
+
+int main(int argc, char** argv)
+{
+    init_all();
 
     while (1)
     {

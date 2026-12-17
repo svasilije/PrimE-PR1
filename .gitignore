@@ -1,5 +1,7 @@
-build/
-dist/
-debug/
-nbproject/private/
-/BLINK LED/BLINK LED.X/nbproject/private
+# Build and output directories at any depth
+**/build/
+**/dist/
+**/debug/
+
+# MPLAB X private files at any depth
+**/nbproject/private/
