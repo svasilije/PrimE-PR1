@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c
+SOURCEFILES_QUOTED_IF_SPACED=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c timer.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/glcd.o.d ${OBJECTDIR}/ldr.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/mq3.o.d ${OBJECTDIR}/pir.o.d ${OBJECTDIR}/servo.o.d ${OBJECTDIR}/touch.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/adc.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o ${OBJECTDIR}/timer.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/glcd.o.d ${OBJECTDIR}/ldr.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/mq3.o.d ${OBJECTDIR}/pir.o.d ${OBJECTDIR}/servo.o.d ${OBJECTDIR}/touch.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/adc.o.d ${OBJECTDIR}/timer.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o
+OBJECTFILES=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o ${OBJECTDIR}/timer.o
 
 # Source Files
-SOURCEFILES=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c
+SOURCEFILES=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c timer.c
 
 
 
@@ -149,6 +149,12 @@ ${OBJECTDIR}/adc.o: adc.c  .generated_files/flags/default/b3a0d2b0fe689dca94583c
 	@${RM} ${OBJECTDIR}/adc.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  adc.c  -o ${OBJECTDIR}/adc.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/adc.o.d"      -g -D__DEBUG     -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/timer.o: timer.c  .generated_files/flags/default/89cf2c56c0e0eece8ca3a4fa218f5292258e44c .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/timer.o.d 
+	@${RM} ${OBJECTDIR}/timer.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  timer.c  -o ${OBJECTDIR}/timer.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/timer.o.d"      -g -D__DEBUG     -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 else
 ${OBJECTDIR}/buzzer.o: buzzer.c  .generated_files/flags/default/cc0abbafef0ec294bcb5f61435d7c1b1ff775d04 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
@@ -209,6 +215,12 @@ ${OBJECTDIR}/adc.o: adc.c  .generated_files/flags/default/ad5452bbf7447ab0777c90
 	@${RM} ${OBJECTDIR}/adc.o.d 
 	@${RM} ${OBJECTDIR}/adc.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  adc.c  -o ${OBJECTDIR}/adc.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/adc.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/timer.o: timer.c  .generated_files/flags/default/4d85a9fc1b177a95da6750ede1cbdead9fe8ff23 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/timer.o.d 
+	@${RM} ${OBJECTDIR}/timer.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  timer.c  -o ${OBJECTDIR}/timer.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/timer.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
 endif
 

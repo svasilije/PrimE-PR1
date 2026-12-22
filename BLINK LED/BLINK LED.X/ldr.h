@@ -1,11 +1,15 @@
-//photoresistor driver
-
 #ifndef LDR_H
 #define LDR_H
 
-#include <stdint.h>
+#include <p30fxxxx.h>
 
-void ldrInit(void);
-uint16_t ldrRead(void);
+/* Default 12-bit thresholds (0..4095) with hysteresis; calibrate for your resistor */
+#define LDR_DARK_THRESHOLD    1800U
+#define LDR_BRIGHT_THRESHOLD  2100U
 
-#endif
+void LDR_Init(void);
+unsigned int LDR_ReadRaw(void);
+unsigned char LDR_IsDark(void);
+void LDR_UpdateFromADC(unsigned int buf0_value);
+
+#endif /* LDR_H */

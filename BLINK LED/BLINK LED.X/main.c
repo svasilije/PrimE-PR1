@@ -20,12 +20,15 @@ void initAll()
 {
     initUART1();
     GLCD_LcdInit();
+    LDR_Init();
+    //buzzer nema init
+    MQ3_Init();
+    //ConfigureTSPins();  prebaci _ADCInterrupt iz mq3 i odavde u adc biblioteku
+    
     touchInit();
-    buzzerInit();
     servoInit();
-    mq3Init();
+
     pirInit();
-    ldrInit();
 }
 
 int main(int argc, char** argv)
