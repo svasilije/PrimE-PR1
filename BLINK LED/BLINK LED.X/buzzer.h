@@ -7,7 +7,7 @@
 #define BUZZER_LAT   LATDbits.LATD0
 
 /* Timer3 ticks every 0.1 ms -> 1000 ticks = 100 ms beep (5 kHz square wave) */
-#define BUZZER_TICKS 1000U
+#define BUZZER_TICKS 300U
 
 void buzz(void);
 

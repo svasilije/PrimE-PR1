@@ -5,9 +5,8 @@
 //  Fosc = 3.33MHz
 // 1/Fosc = 0.33us !!!, 0.33us * 3000 = 1ms
 
-#define TMR3_period 300
-//  Fosc = 3.33MHz
-// 1/Fosc = 0.33us !!!, 0.33us * 300 = 0.1ms
+#define TMR3_period 3000
+
 
 void Init_T1(void)
 {

@@ -37,9 +37,14 @@ int main(int argc, char** argv)
 {
     initAll();
 
+    
+    
     while (1)
     {
         Touch_Panel();
+    
+        buzz();
+        
     }
 
     return (EXIT_SUCCESS);
