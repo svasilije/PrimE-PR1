@@ -1,5 +1,9 @@
-#include<p30fxxxx.h>
+#ifndef ADC_H
+#define ADC_H
 
 void ConfigureADCPins(void);
-void ADCinit_analog(void);
 void ADCinit(void);
+
+extern volatile unsigned int adc_ldr_raw;
+
+#endif /* ADC_H */

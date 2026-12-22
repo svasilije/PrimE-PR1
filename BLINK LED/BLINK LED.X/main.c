@@ -1,9 +1,8 @@
-//main program, system initialization and main loop
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <p30fxxxx.h>
 
+#include "adc.h"
 #include "buzzer.h"
 #include "servo.h"
 #include "mq3.h"
@@ -16,18 +15,21 @@
 _FOSC(CSW_FSCM_OFF & XT_PLL4);
 _FWDT(WDT_OFF);
 
-void initAll()
+void initAll(void)
 {
     initUART1();
+    ConfigureLCDPins();
     GLCD_LcdInit();
+
+    ConfigureADCPins();
+    ADCinit();
+    ADCON1bits.ADON = 1; // Ukljucuje ADC tek na kraju, kad su svi pinovi i registri podeseni (pokrece ASAM skeniranje)
+
+
     LDR_Init();
-    //buzzer nema init
     MQ3_Init();
-    //ConfigureTSPins();  prebaci _ADCInterrupt iz mq3 i odavde u adc biblioteku
-    
     touchInit();
     servoInit();
-
     pirInit();
 }
 
@@ -37,6 +39,7 @@ int main(int argc, char** argv)
 
     while (1)
     {
+        Touch_Panel();
     }
 
     return (EXIT_SUCCESS);

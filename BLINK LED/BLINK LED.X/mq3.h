@@ -5,5 +5,7 @@
 
 void MQ3_Init(void);
 unsigned int MQ3_ReadRaw(void);
+void MQ3_ADC_Update(unsigned int raw);
+
 
 #endif

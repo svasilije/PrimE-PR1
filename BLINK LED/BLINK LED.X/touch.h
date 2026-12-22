@@ -16,7 +16,9 @@ extern volatile unsigned int sirovi0, sirovi1;
 extern volatile unsigned int temp0, temp1;
 
 void ConfigureTSPins(void);
+void touchInit(void);
 void Touch_Delay(unsigned int N);
+void Touch_ADC_Update(unsigned int ch0, unsigned int ch1);
 void Touch_Panel(void);
 
 #endif /* TOUCH_H */

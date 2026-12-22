@@ -3,10 +3,9 @@
 
 static volatile unsigned int mq3_raw = 0;
 
-void __attribute__((__interrupt__, no_auto_psv)) _ADCInterrupt(void)
+void MQ3_ADC_Update(unsigned int raw)
 {
-    mq3_raw = ADCBUF0;
-    IFS0bits.ADIF = 0;
+    mq3_raw = raw;
 }
 
 void MQ3_Init(void)
