@@ -1,10 +1,3 @@
-/* 
- * File:   adc.c
- * Author: kosana
- *
- * Created on 05.01.2023., 01.17
- */
-
 #include<p30fxxxx.h>
 #include "adc.h"
 
