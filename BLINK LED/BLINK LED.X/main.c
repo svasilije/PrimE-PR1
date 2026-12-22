@@ -30,7 +30,7 @@ void initAll(void)
     MQ3_Init();
     touchInit();
     servoInit();
-    pirInit();
+    PIR_Init();
 }
 
 int main(int argc, char** argv)
