@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c
+SOURCEFILES_QUOTED_IF_SPACED=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/glcd.o.d ${OBJECTDIR}/ldr.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/mq3.o.d ${OBJECTDIR}/pir.o.d ${OBJECTDIR}/servo.o.d ${OBJECTDIR}/touch.o.d ${OBJECTDIR}/uart.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/glcd.o.d ${OBJECTDIR}/ldr.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/mq3.o.d ${OBJECTDIR}/pir.o.d ${OBJECTDIR}/servo.o.d ${OBJECTDIR}/touch.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/adc.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o
+OBJECTFILES=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/glcd.o ${OBJECTDIR}/ldr.o ${OBJECTDIR}/main.o ${OBJECTDIR}/mq3.o ${OBJECTDIR}/pir.o ${OBJECTDIR}/servo.o ${OBJECTDIR}/touch.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/adc.o
 
 # Source Files
-SOURCEFILES=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c
+SOURCEFILES=buzzer.c glcd.c ldr.c main.c mq3.c pir.c servo.c touch.c uart.c adc.c
 
 
 
@@ -143,6 +143,12 @@ ${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/3c1a4db89551c689ec88
 	@${RM} ${OBJECTDIR}/uart.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  uart.c  -o ${OBJECTDIR}/uart.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/uart.o.d"      -g -D__DEBUG     -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/adc.o: adc.c  .generated_files/flags/default/b3a0d2b0fe689dca94583c9ab95435adf793b24f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/adc.o.d 
+	@${RM} ${OBJECTDIR}/adc.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  adc.c  -o ${OBJECTDIR}/adc.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/adc.o.d"      -g -D__DEBUG     -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 else
 ${OBJECTDIR}/buzzer.o: buzzer.c  .generated_files/flags/default/cc0abbafef0ec294bcb5f61435d7c1b1ff775d04 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
@@ -198,6 +204,12 @@ ${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/57e6a303eef0acc6ef16
 	@${RM} ${OBJECTDIR}/uart.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  uart.c  -o ${OBJECTDIR}/uart.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/uart.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/adc.o: adc.c  .generated_files/flags/default/ad5452bbf7447ab0777c90ccfe0301a06e29142e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/adc.o.d 
+	@${RM} ${OBJECTDIR}/adc.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  adc.c  -o ${OBJECTDIR}/adc.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/adc.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 endif
 
 # ------------------------------------------------------------------------------------
@@ -239,11 +251,3 @@ endif
 .clean-conf: ${CLEAN_SUBPROJECTS}
 	${RM} -r ${OBJECTDIR}
 	${RM} -r ${DISTDIR}
-
-# Enable dependency checking
-.dep.inc: .depcheck-impl
-
-DEPFILES=$(wildcard ${POSSIBLE_DEPFILES})
-ifneq (${DEPFILES},)
-include ${DEPFILES}
-endif
