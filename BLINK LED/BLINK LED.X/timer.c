@@ -1,9 +1,12 @@
 #include <p30fxxxx.h>
 #include "timer.h"
+#include "touch.h"
 
 #define TMR1_period 3000
 //  Fosc = 3.33MHz
 // 1/Fosc = 0.33us !!!, 0.33us * 3000 = 1ms
+
+#define TMR2_period 3000 // 1ms kao T1, takt za touch panel
 
 #define TMR3_period 3000
 
@@ -22,8 +25,6 @@ void Init_T1(void)
     // T1CONbits.TON = 1; // T1 on
 }
 
-
-
 void Init_T3(void)
 {
     TMR3 = 0;
@@ -38,18 +39,26 @@ void Init_T3(void)
     // T3CONbits.TON = 1; // T3 on
 }
 
+// Timer2: takt za touch panel. Ukljucuje se odmah, za razliku od T1 i T3.
 void Init_T2(void)
 {
     T2CONbits.TON = 0;
-    T2CONbits.T32 = 0; // T2 i T3 su dva odvojena 16-bitna tajmera (T3 = buzzer)
+    T2CONbits.T32 = 0; // T2 i T3 rade kao dva odvojena 16-bitna tajmera (T3 = buzzer)
     T2CONbits.TCS = 0; // 0 = Internal clock (FOSC/4)
+    T2CONbits.TGATE = 0;
+    T2CONbits.TCKPS = 0; // preskaler 1:1
 
     TMR2 = 0;
     PR2 = TMR2_period;
-    t2_ms = 0;
 
     IFS0bits.T2IF = 0; // clear interrupt flag
     IEC0bits.T2IE = 1; // enable interrupt
 
     T2CONbits.TON = 1; // T2 on
+}
+
+void __attribute__((__interrupt__, no_auto_psv)) _T2Interrupt(void)
+{
+    IFS0bits.T2IF = 0;
+    Touch_Tick();
 }

@@ -44,7 +44,7 @@ void ADCinit(void)
     ADCHSbits.CH0SB = 0;
  
     /* CHANGED: Scan AN0, AN8, AN9, AN10, AN12 (0x1701) */
-    ADCSSL = 0b0001011100000001; 
+    ADCSSL = 0b0000011101000001;
     ADCON1bits.ASAM = 1;
  
     IFS0bits.ADIF = 0;
