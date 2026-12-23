@@ -5,14 +5,19 @@ static int s_prev = 0;
 
 void PIR_Init(void)
 {
-    ADPCFGbits.PCFG0 = 1;  /* RB0 digital (does not touch AN6, AN8, AN9, AN10) */
-    TRISBbits.TRISB0 = 1;  /* RB0 input */
+    ADPCFGbits.PCFG0 = 1; /* RB0 digital input (leaves other AN pins untouched) */
+    TRISBbits.TRISB0 = 1; /* RB0 input */
 
     if (PORTBbits.RB0 == 1) {
         s_prev = 1;
     } else {
         s_prev = 0;
     }
+}
+
+unsigned int getPirRaw(void)
+{
+    return (unsigned int)PORTBbits.RB0;
 }
 
 int PIR_Motion(void)
@@ -30,7 +35,6 @@ int PIR_MotionStarted(void)
     int started;
 
     now = PIR_Motion();
-
     if (now == 1 && s_prev == 0) {
         started = 1;
     } else {
