@@ -9,7 +9,9 @@
 
 void LDR_Init(void);
 unsigned int LDR_ReadRaw(void);
+
+
 unsigned char LDR_IsDark(void);
-void LDR_UpdateFromADC(unsigned int buf0_value);
+void LDR_UpdateFromADC(unsigned int adc_value);
 
 #endif /* LDR_H */
