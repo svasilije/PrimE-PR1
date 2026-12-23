@@ -22,6 +22,8 @@ void Init_T1(void)
     // T1CONbits.TON = 1; // T1 on
 }
 
+
+
 void Init_T3(void)
 {
     TMR3 = 0;
@@ -34,4 +36,20 @@ void Init_T3(void)
     IEC0bits.T3IE = 1; // enable interrupt
 
     // T3CONbits.TON = 1; // T3 on
+}
+
+void Init_T2(void)
+{
+    T2CONbits.TON = 0;
+    T2CONbits.T32 = 0; // T2 i T3 su dva odvojena 16-bitna tajmera (T3 = buzzer)
+    T2CONbits.TCS = 0; // 0 = Internal clock (FOSC/4)
+
+    TMR2 = 0;
+    PR2 = TMR2_period;
+    t2_ms = 0;
+
+    IFS0bits.T2IF = 0; // clear interrupt flag
+    IEC0bits.T2IE = 1; // enable interrupt
+
+    T2CONbits.TON = 1; // T2 on
 }
