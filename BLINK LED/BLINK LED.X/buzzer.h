@@ -6,7 +6,7 @@
 #define BUZZER_TRIS  TRISDbits.TRISD0
 #define BUZZER_LAT   LATDbits.LATD0
 
-/* Timer3 ticks every 0.1 ms -> 1000 ticks = 100 ms beep (5 kHz square wave) */
+/* timer3 tick na 0.3 ms -> 300 tickova = 90 ms buzz treba biti oko 1.67khz */
 #define BUZZER_TICKS 300U
 
 void buzz(void);
