@@ -4,8 +4,8 @@
 
 // fcy = 10 mhz - preskaler 1:8 - takt = 0.8 us
 #define SERVO_PERIOD 25000U   // 20 ms
-#define SERVO_MIN     1250U   // 1 ms, 0 stepeni
-#define SERVO_MAX     2500U   // 2 ms, 180 stepeni
+#define SERVO_MIN     1250   // 1 ms = 0 stepeni
+#define SERVO_MAX     2500   // 2 ms = 180 stepeni
 
 static volatile unsigned int pulse = (SERVO_MIN + SERVO_MAX) / 2;
 

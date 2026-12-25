@@ -7,7 +7,7 @@
 #define BUZZER_LAT   LATDbits.LATD0
 
 /* timer3 tick na 0.3 ms -> 300 tickova = 90 ms buzz treba biti oko 1.67khz */
-#define BUZZER_TICKS 300U
+#define BUZZER_TICKS 300
 
 void buzz(void);
 

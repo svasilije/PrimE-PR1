@@ -42,7 +42,7 @@ void Touch_Panel(void)
     Touch_Delay(500);
     y_vrednost = temp1;
 
-    // skaliranje na 128x64, bez negativnih vrijednosti
+    // skaliranje na 128x64
     X = (x_vrednost > 161) ? (unsigned int)((x_vrednost - 161) * 0.03629) : 0;
     Y = (y_vrednost > 500) ? (unsigned int)((y_vrednost - 500) * 0.020725) : 0;
 }

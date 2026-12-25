@@ -4,8 +4,8 @@
 #include <p30fxxxx.h>
 
 /*dflt thresholds*/
-#define LDR_DARK_THRESHOLD    1800U
-#define LDR_BRIGHT_THRESHOLD  2100U
+#define LDR_DARK_THRESHOLD    1800
+#define LDR_BRIGHT_THRESHOLD  2100
 
 void LDR_Init(void);
 unsigned int LDR_ReadRaw(void);

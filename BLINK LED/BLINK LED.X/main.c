@@ -15,10 +15,10 @@
 _FOSC(CSW_FSCM_OFF & XT_PLL4);
 _FWDT(WDT_OFF);
 
-#define ALKO_LIMIT      3000U   
+#define ALKO_LIMIT      2500   
 #define ALKO_PRIPREMA   5       // sekundi odbrojavanja
 #define ALKO_UZORAKA    50      // 50 x 100 ms = 5 s uzorka
-#define SERVO_POLA_MS   1000U   // vrijeme izmedju krajnjih polozaja
+#define SERVO_POLA_MS   1000   // vrijeme izmedju krajnjih polozaja
 
 // dugme na sredini ekrana
 #define BTN_X1  39
