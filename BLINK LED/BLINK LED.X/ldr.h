@@ -3,7 +3,7 @@
 
 #include <p30fxxxx.h>
 
-/* Default 12-bit thresholds (0..4095) with hysteresis; calibrate for your resistor */
+/*dflt thresholds*/
 #define LDR_DARK_THRESHOLD    1800U
 #define LDR_BRIGHT_THRESHOLD  2100U
 
