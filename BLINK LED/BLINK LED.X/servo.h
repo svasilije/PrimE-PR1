@@ -1,4 +1,3 @@
-// drajver za sg90 servo na rb11
 #ifndef SERVO_H
 #define SERVO_H
 
